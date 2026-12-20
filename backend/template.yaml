@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Local AWS SAM definition for Shaadi Seating Solver backend
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 30
+
+Resources:
+  ShaadiSolverFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: main.handler
+      Events:
+        SolveApi:
+          Type: Api
+          Properties:
+            Path: /solve
+            Method: post
